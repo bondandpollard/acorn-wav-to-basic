@@ -52,7 +52,7 @@ The first real recording tested was `asteroid_iab.wav`, recovered from the autho
 | BASIC listing | 78 lines |
 | Emulator acceptance | Passed (author-confirmed, original recovered listing) |
 
-The reusable version produces exactly the same binary and text as the original experimental decoder. The utility supports uncompressed 8-bit or 16-bit PCM WAV, mono or stereo (first channel), at sample rates of 22,050 Hz or higher. The real-world acceptance test used a 44,100 Hz, 8-bit mono recording; a 48,000 Hz, 16-bit synthetic recording also passed. Other formats, noisy or damaged tapes, recordings containing more than one file, non-BASIC data and later BASIC dialects are not validated by this release. This is a strict decoder, not an audio repair or general-purpose cassette recovery tool. CRC checks establish recovered block integrity, not BASIC program semantics.
+The reusable version produces exactly the same binary and text as the original experimental decoder. The author also successfully converted the original Star Wars WAV recording; its output has not yet been incorporated into the automated historical-recording regression tests. The utility supports uncompressed 8-bit or 16-bit PCM WAV, mono or stereo (first channel), at sample rates of 22,050 Hz or higher. The real-world acceptance test used a 44,100 Hz, 8-bit mono recording; a 48,000 Hz, 16-bit synthetic recording also passed. Other formats, noisy or damaged tapes, recordings containing more than one file, non-BASIC data and later BASIC dialects are not validated by this release. This is a strict decoder, not an audio repair or general-purpose cassette recovery tool. CRC checks establish recovered block integrity, not BASIC program semantics.
 
 ## Regression tests
 
@@ -60,7 +60,7 @@ The reusable version produces exactly the same binary and text as the original e
 python -m unittest discover -s test -v
 ```
 
-The test suite checks block parsing, CRC rejection, incomplete recordings, BASIC token expansion, synthetic audio and protection against overwriting files. It includes an optional real-recording regression test using the original Asteroid WAV. The recording is not duplicated in this repository; obtain it from the existing [BBC BASIC archive](https://github.com/bondandpollard/bbc-basic).
+The test suite checks block parsing, CRC rejection, incomplete recordings, BASIC token expansion, synthetic audio and protection against overwriting files. It includes an optional real-recording regression test using the original Asteroid WAV. The recording is not duplicated in this repository; obtain [asteroid_iab.wav](https://github.com/bondandpollard/bbc-basic/blob/main/wav/asteroid_iab.wav) from the [BBC BASIC archive](https://github.com/bondandpollard/bbc-basic).
 
 In Git Bash (adjust the path):
 
@@ -79,9 +79,12 @@ With the original WAV provided, all 14 tests passed, including SHA-256 verificat
 
 ## Related projects
 
-- [BBC BASIC archive](https://github.com/bondandpollard/bbc-basic) — original software, recordings and recovery documentation.
+- [BBC BASIC archive](https://github.com/bondandpollard/bbc-basic) — original software and recordings.
+- [Acorn Software Recovery and Preservation](https://github.com/bondandpollard/bbc-basic/blob/main/RECOVERY.md) — established WAV–UEF–BASIC method and direct conversion instructions.
 - [Asteroid](https://github.com/bondandpollard/asteroid) — original BASIC listing and faithful browser restoration.
-- [Acorn Tape Reader](https://github.com/bondandpollard/acorn-tape-reader) — existing cassette recovery utility, independently developed by Dominic Ford.
+- [Acorn Tape Reader](https://github.com/bondandpollard/acorn-tape-reader) — existing cassette recovery utility, independently developed by Dominic Ford (GPL v3).
+- [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef) — working installation of Acorn Tape Reader and illustrated guide.
+- [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav) — FreeUEF, a third-party UEF-to-audio utility.
 
 ## Licence
 
