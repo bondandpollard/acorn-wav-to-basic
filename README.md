@@ -6,7 +6,9 @@ Developed in December 2026 by Bond & Pollard Ltd using AI-assisted software engi
 
 ## From Sound to Software — v0.2.0
 
-An interactive browser application decodes supported WAV recordings locally and replays the actual cassette-decoding trace, from PCM waveform and serial bits to validated blocks and recovered BBC BASIC source. Open [web/index.html](web/index.html) locally, keeping its CSS and JavaScript files together. The built-in sample was generated from the original Asteroid WAV; it needs no Python installation or audio file to explore. The revised direct-WAV application was accepted by the developer on Windows on 13 December 2026. GitHub Pages publication and hosted acceptance remain outstanding.
+**[Run From Sound to Software online](https://bondandpollard.github.io/acorn-wav-to-basic/web/)**
+
+An interactive browser application decodes supported WAV recordings locally and replays the actual cassette-decoding trace, from PCM waveform and serial bits to validated blocks and recovered BBC BASIC source. Use the online application above, or open [web/index.html](web/index.html) locally, keeping its CSS and JavaScript files together. The built-in sample was generated from the original Asteroid WAV; it needs no Python installation or audio file to explore. The revised direct-WAV application was accepted by the developer on Windows on 13 December 2026. GitHub Pages deployment succeeded on 13 December 2026 and the developer confirmed that the hosted application was accessible. Full hosted regression and acceptance testing has not been separately recorded.
 
 Select **Load WAV file** to decode a new recording. The previous conversion is cleared immediately, and playback is enabled only after successful validation. Use Play, Pause, Step, Previous, Reset playback, the speed selector and stage buttons. Inspect any decoded cassette byte or BASIC token and download the complete recovered source after playback. Clear recording removes the current program and audio; Reset playback restarts the current recording. The audio player lets the user hear the selected recording separately from the slowed visual replay. No files are sent to a server.
 
