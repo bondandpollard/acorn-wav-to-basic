@@ -2,7 +2,7 @@
 
 **Version:** 0.2.0 — 13 December 2026  
 **Project:** acorn-wav-to-basic  
-**Status:** Implemented and locally accepted by the developer on Windows on 13 December 2026. Development regression, JavaScript reference and browser harness checks passed. GitHub publication and hosted acceptance remain outstanding.
+**Status:** Implemented and locally accepted by the developer on Windows on 13 December 2026. Development regression, JavaScript reference and browser harness checks passed. Published on GitHub Pages on 13 December 2026; the developer confirmed hosted availability. Full hosted regression and acceptance testing has not been separately recorded.
 
 ## Purpose
 
@@ -10,7 +10,9 @@ Show how a real 1200-baud Acorn cassette recording becomes a tokenised program a
 
 ## Operation
 
-1. Open `web/index.html` in a modern browser with `web/css/` and `web/js/` intact. No server or installation is required for ordinary local use, subject to browser policy.
+**[Run From Sound to Software online](https://bondandpollard.github.io/acorn-wav-to-basic/web/)**
+
+1. Use the online application above, or open `web/index.html` in a modern browser with `web/css/` and `web/js/` intact. No server or installation is required for ordinary local use, subject to browser policy.
 2. Explore the built-in Asteroid sample. Play animates the sync frame and first eight payload frames (or fewer for a short block) of each cassette block, followed by the validated blocks and recovered BASIC lines. Pause, step forwards/backwards, change speed, reset, or use the position slider and stage buttons. Playback timing is educational, not the real tape speed.
 3. Select a cassette block and any of its decoded bytes to inspect the serial frame. Start and stop bits surround eight data bits in transmission order (least significant first); the conventional byte is shown most significant bit first. The nominal frequencies are 1,200 Hz for a zero and 2,400 Hz for a one.
 4. In the BASIC stage, select an emitted token or character to see its actual byte(s), binary and hexadecimal values and the frame for its first byte. The original 1985 Asteroid program begins with `10 REM ASTEROID STORM`; the byte `&F4` expands to `REM`. The associated payload waveform is an actual excerpt of the original recording.
@@ -93,8 +95,10 @@ The developer opened the original visualiser locally and reported successful reg
 - [x] Preserve independent cassette audio playback.
 - [x] Generate a fresh Python trace from the original Star Wars recording (developer-reported conversion).
 - [ ] Record independent JavaScript/Python comparisons for Star Wars and Cockpit if required.
-- [ ] Commit accepted changes, enable GitHub Pages and verify the hosted application.
-- [ ] Update the BBC BASIC archive README and Markdown recovery guide with the released converter and visualiser references.
+- [x] Commit accepted changes and publish the application on GitHub Pages (successful deployment).
+- [x] Confirm that the hosted application is accessible (developer-reported).
+- [ ] Record separate full hosted regression and acceptance results, if required.
+- [x] Update the BBC BASIC archive README and Markdown recovery guide with the released converter and visualiser references.
 
 ## Related documentation and future development
 
