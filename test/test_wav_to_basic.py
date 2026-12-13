@@ -1,5 +1,6 @@
 import binascii
 import hashlib
+import json
 import os
 from pathlib import Path
 import struct
@@ -104,6 +105,74 @@ class DecoderTests(unittest.TestCase):
             out.write_text('keep me')
             self.assertEqual(main([str(p)]), 1)
             self.assertEqual(out.read_text(), 'keep me')
+
+    def test_trace_matches_decoded_program(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'test.wav'
+            raw = cassette_block(PROGRAM)
+            write_wav(p, raw)
+            trace = {}
+            self.assertEqual(recover(p, trace), recover(p))
+            self.assertEqual(trace['schema_version'], 1)
+            self.assertEqual(bytes(trace['program']['bytes']), PROGRAM)
+            self.assertEqual(trace['program']['listing'], '10 PRINT ""\n')
+            block = trace['blocks'][0]
+            self.assertEqual(bytes(block['raw_bytes']), raw)
+            self.assertTrue(block['header_crc_valid'] and block['data_crc_valid'])
+            start = block['payload_offset']
+            self.assertEqual(bytes(block['raw_bytes'][start:start+block['payload_length']]), PROGRAM)
+            self.assertEqual(len(block['frame_boundaries']), len(raw))
+            for frame in block['frame_boundaries']:
+                self.assertEqual(len(frame), 11)
+                self.assertTrue(all(a < b for a,b in zip(frame, frame[1:])))
+                self.assertLess(frame[-1], trace['recording']['sample_count'])
+            waveform = block['waveform']
+            self.assertEqual(waveform['start_sample'], block['frame_boundaries'][0][0])
+            self.assertEqual(len(waveform['samples']), block['frame_boundaries'][7][-1]-waveform['start_sample']+1)
+            self.assertTrue(all(-1000 <= x <= 1000 for x in waveform['samples']))
+            payload_wave = block['payload_waveform']
+            payload_end = block['frame_boundaries'][start+7][-1]
+            self.assertEqual(payload_wave['start_sample'], block['frame_boundaries'][start][0])
+            self.assertEqual(len(payload_wave['samples']), payload_end-payload_wave['start_sample']+1)
+            line = trace['program']['lines'][0]
+            self.assertEqual((line['number'],line['offset'],line['length']), (10,0,8))
+            self.assertEqual(line['segments'][0], {'offset':4,'length':1,'kind':'token','text':'PRINT'})
+            self.assertEqual(''.join(x['text'] for x in line['segments']), 'PRINT ""')
+
+    def test_cli_trace_and_no_overwrite(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'test.wav'; t = p.with_suffix('.json'); out = p.with_suffix('.bas')
+            write_wav(p, cassette_block(PROGRAM))
+            self.assertEqual(main([str(p), '--trace', str(t)]), 0)
+            self.assertEqual(json.loads(t.read_text())['program']['listing'], out.read_text())
+            out.unlink()
+            original = t.read_bytes()
+            self.assertEqual(main([str(p), '--trace', str(t)]), 1)
+            self.assertFalse(out.exists())
+            self.assertEqual(t.read_bytes(), original)
+
+    def test_invalid_recording_creates_no_trace(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'test.wav'; t = p.with_suffix('.json')
+            raw = bytearray(cassette_block(PROGRAM)); raw[-3] ^= 1
+            write_wav(p, raw)
+            self.assertEqual(main([str(p), '--trace', str(t)]), 1)
+            self.assertFalse(t.exists())
+            self.assertFalse(p.with_suffix('.bas').exists())
+
+    @unittest.skipUnless(os.environ.get('ASTEROID_WAV'), 'Set ASTEROID_WAV to the original archived recording')
+    def test_original_asteroid_trace(self):
+        trace = {}
+        path = Path(os.environ['ASTEROID_WAV'])
+        blocks, program, listing = recover(path, trace)
+        self.assertEqual((blocks, program, listing), recover(path))
+        self.assertEqual(len(trace['blocks']), 9)
+        self.assertEqual(len(trace['program']['lines']), 78)
+        self.assertEqual(bytes(trace['program']['bytes']), program)
+        self.assertEqual(''.join(line['source']+'\n' for line in trace['program']['lines']), listing)
+        self.assertEqual(b''.join(bytes(b['raw_bytes'][b['payload_offset']:b['payload_offset']+b['payload_length']]) for b in trace['blocks']), program)
+        for line in trace['program']['lines']:
+            self.assertEqual(sum(s['length'] for s in line['segments']), line['length']-4)
 
     @unittest.skipUnless(os.environ.get('ASTEROID_WAV'), 'Set ASTEROID_WAV to the original archived recording')
     def test_original_asteroid(self):
